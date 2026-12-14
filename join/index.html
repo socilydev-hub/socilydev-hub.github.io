@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Join a society on Socily</title>
+  <meta property="og:title" content="Join my society on Socily">
+  <meta property="og:description" content="Tap to open the group in the Socily app.">
+  <style>
+    :root { --bg: #040304; --surface: #151315; --primary: #9A77C9; --text: #e8e1e3; --muted: #a59ca3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { width: 100%; max-width: 380px; padding: 32px 24px; text-align: center; }
+    img { width: 120px; height: auto; margin-bottom: 16px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p { color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+    .code { display: inline-block; margin: 4px 0 24px; padding: 10px 18px; border-radius: 12px; background: var(--surface);
+            color: var(--primary); font-size: 26px; font-weight: 700; letter-spacing: 3px; }
+    a.btn { display: block; margin: 0 0 12px; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 600; }
+    a.primary { background: var(--primary); color: #fff; }
+    a.secondary { border: 1px solid var(--primary); color: var(--primary); }
+    .hint { font-size: 13px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../socily-logo.png" alt="Socily">
+    <h1>Join your society on Socily</h1>
+    <p id="intro">Open this link on your Android phone to see the group in the Socily app and send a join request.</p>
+    <div id="code-box" hidden>
+      <p>Group ID</p>
+      <div class="code" id="code"></div>
+    </div>
+    <a class="btn primary" id="open" href="#">Open in Socily</a>
+    <a class="btn secondary" id="store" href="#">Get Socily on Google Play</a>
+    <p class="hint" id="manual" hidden>Already have the app? Open Socily, go to My Groups, tap + and choose Join via Group ID, then enter the Group ID above.</p>
+    <p class="hint" id="bad" hidden>This link has no valid Group ID. Please ask your society admin to share the group again.</p>
+  </main>
+  <script>
+    (function () {
+      var PACKAGE = 'com.tivra.socily';
+      var STORE = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get('code') || '').trim().toUpperCase();
+      var code = /^[A-Z0-9_-]{3,32}$/.test(raw) ? raw : '';
+      var isAndroid = /android/i.test(navigator.userAgent);
+      var appUrl = 'socily://join?code=' + encodeURIComponent(code);
+      // Android: opens the app when installed, otherwise the Play Store.
+      var intentUrl = 'intent://join?code=' + encodeURIComponent(code) +
+        '#Intent;scheme=socily;package=' + PACKAGE +
+        ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+
+      document.getElementById('store').href = STORE;
+      var open = document.getElementById('open');
+      if (!code) {
+        open.hidden = true;
+        document.getElementById('bad').hidden = false;
+        return;
+      }
+      document.getElementById('code').textContent = code;
+      document.getElementById('code-box').hidden = false;
+      document.getElementById('manual').hidden = false;
+      open.href = isAndroid ? intentUrl : appUrl;
+      if (isAndroid) {
+        // Try once on load; the button is there if the browser blocks it.
+        window.location.href = intentUrl;
+      }
+    })();
+  </script>
+</body>
+</html>
