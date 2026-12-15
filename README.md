@@ -6,7 +6,7 @@ the source; copy its files to that repository to publish a change.
 
 | File | Purpose |
 | --- | --- |
-| `join/index.html` | Target of **Share Group** links: `https://socilydev-hub.github.io/join/?code=<GROUP ID>`. On Android it opens the Socily app (`intent://join?code=...`, scheme `socily`), or the Play Store when the app is not installed. Shows the Group ID for typing in by hand. |
+| `join/index.html` | Target of **Share Society** links: `https://socilydev-hub.github.io/join/?code=<GROUP ID>`. On Android it opens the Socily app (`intent://join?code=...`, scheme `socily`), or the Play Store when the app is not installed. Shows the Group ID for typing in by hand. |
 | `.well-known/assetlinks.json` | Android App Links: lets Android open `https://socilydev-hub.github.io/join...` straight in the app (no browser) for an APK signed with a listed certificate. |
 | `.nojekyll` | Makes GitHub Pages serve the `.well-known` folder. |
 | `index.html`, `socily-logo.png` | Plain landing page. |
